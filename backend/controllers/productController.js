@@ -50,6 +50,7 @@ export const getProduct = async (req, res) => {
 export const updateProduct = async (req, res) => {
     const { id } = req.params;
     const { name, price, image } = req.body;
+    
     try {
         const updatedProduct = await sql`
             UPDATE products SET name = COALESCE(${name}, name), price = COALESCE(${price}, price), image = COALESCE(${image}, image) WHERE id = ${id} RETURNING *`;
