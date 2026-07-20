@@ -36,7 +36,7 @@ app.use(async (req, res, next) => {
         }
 
         //checked for spoofed bots
-        if(decision.results.some((result) => result.reason.isBot() && result.reason.isSpoofedBot())){
+        if(decision.results.some((result) => result.reason.isBot() && result.reason.isSpoofed())){
             res.status(403).json({success:false, message: "No bots allowed"});
             return;
         }

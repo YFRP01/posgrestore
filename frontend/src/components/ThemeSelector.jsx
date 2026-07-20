@@ -13,17 +13,16 @@ const ThemeSelector = () => {
         <button tabIndex={0} className='btn btn-ghost btn-circle'>
             <PaletteIcon className='size-5'/>
 
-            <div tabIndex={0} className='dropdown-content mt-2 p-1 shadow-2xl bg-base-200 backdrop-blur-lg rounded-2xl w-56
-            border border-base-content/10'>
+            <div tabIndex={0} className='w-56 p-1 mt-2 border shadow-2xl dropdown-content bg-base-200 backdrop-blur-lg rounded-2xl border-base-content/10'>
                 {THEMES.map((themeOption, i) =>(
                   <button key={i} className={`w-full px-4 py-3 rounded-2xl flex items-center gap-3 transition-colors
                   ${theme === themeOption.name ? "bg-primary/10 text-primary" : "hover:bg-base-content/5"}`}
-                  onClick={()=> setTheme(themeOption.name)}>
+                  onClick={() => setTheme(themeOption.name)}>
                     <PaletteIcon className='size-4'/>
                     <span className={`text-sm font-medium`}>{themeOption.name}</span>
                     
                     {/* THEME PREVIEW COLORS */}
-                    <div className='ml-auto flex gap-1'>
+                    <div className='flex gap-1 ml-auto'>
                       {themeOption.colors.map((color, index) => (
                         <span key={index} className={`size-2 rounded-full`} style={{backgroundColor: color}}/>
                       ))}
