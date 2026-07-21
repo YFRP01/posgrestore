@@ -5,8 +5,10 @@ dotenv.config();
 
 const { PGHOST, PGDATABASE, PGUSER, PGPASSWORD } = process.env;
 
-//sql connection string for neon database
+// creates a SQL connection using our env variables
 export const sql = neon(
-`postgres://${PGUSER}:${PGPASSWORD}@${PGHOST}/${PGDATABASE}?sslmode=require`
-)
-// postgresql://neondb_owner:npg_eitJkI3QlOK5@ep-young-bonus-av8mgnta.c-11.us-east-1.aws.neon.tech/neondb?sslmode=require
+  `postgresql://${PGUSER}:${PGPASSWORD}@${PGHOST}/${PGDATABASE}?sslmode=require`
+);
+// this sql function we export is used as a tagged template literal, which allows us to write SQL queries safely
+
+// postgresql://neondb_owner:npg_NW8olSOGfx5E@ep-dawn-meadow-a83i0d05-pooler.eastus2.azure.neon.tech/neondb?sslmode=require
