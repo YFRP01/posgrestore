@@ -1,38 +1,48 @@
-import { PaletteIcon } from 'lucide-react'
-import React from 'react'
-import { THEMES } from '../constants'
-import { useThemeStore } from '../store/useThemeStore';
+import { PaletteIcon } from "lucide-react";
+import { THEMES } from "../constants";
+import { useThemeStore } from "../store/useThemeStore";
 
-const ThemeSelector = () => {
-  const {theme, setTheme} = useThemeStore();
-  console.log(theme);
-  
+function ThemeSelector() {
+  const { theme, setTheme } = useThemeStore();
+
   return (
-    <div className='dropdown dropdown-end'>
-        {/* DROPDOWN TRIGGER */}
-        <button tabIndex={0} className='btn btn-ghost btn-circle'>
-            <PaletteIcon className='size-5'/>
+    <div className="dropdown dropdown-end">
+      {/* DROPDOWN TRIGGER */}
 
-            <div tabIndex={0} className='w-56 p-1 mt-2 border shadow-2xl dropdown-content bg-base-200 backdrop-blur-lg rounded-2xl border-base-content/10'>
-                {THEMES.map((themeOption, i) =>(
-                  <button key={i} className={`w-full px-4 py-3 rounded-2xl flex items-center gap-3 transition-colors
-                  ${theme === themeOption.name ? "bg-primary/10 text-primary" : "hover:bg-base-content/5"}`}
-                  onClick={() => setTheme(themeOption.name)}>
-                    <PaletteIcon className='size-4'/>
-                    <span className={`text-sm font-medium`}>{themeOption.name}</span>
-                    
-                    {/* THEME PREVIEW COLORS */}
-                    <div className='flex gap-1 ml-auto'>
-                      {themeOption.colors.map((color, index) => (
-                        <span key={index} className={`size-2 rounded-full`} style={{backgroundColor: color}}/>
-                      ))}
-                    </div>
-                  </button>
-                ))}
+      <button tabIndex={0} className="btn btn-ghost btn-circle">
+        <PaletteIcon className="size-5" />
+      </button>
+
+      <div
+        tabIndex={0}
+        className="w-56 p-1 mt-2 border shadow-2xl dropdown-content bg-base-200 backdrop-blur-lg rounded-2xl border-base-content/10 "
+      >
+        {THEMES.map((themeOption) => (
+          <button
+            key={themeOption.name}
+            className={`
+                w-full px-4 py-3 rounded-xl flex items-center gap-3 transition-colors
+                ${
+                  theme === themeOption.name
+                    ? "bg-primary/10 text-primary"
+                    : "hover:bg-base-content/5"
+                }
+              `}
+            onClick={() => setTheme(themeOption.name)}
+          >
+            <PaletteIcon className="size-4" />
+            <span className="text-sm font-medium">{themeOption.label}</span>
+
+            {/* THEME PREVIEW COLORS */}
+            <div className="flex gap-1 ml-auto">
+              {themeOption.colors.map((color, i) => (
+                <span key={i} className="rounded-full size-2" style={{ backgroundColor: color }} />
+              ))}
             </div>
-        </button>    
+          </button>
+        ))}
+      </div>
     </div>
-  )
+  );
 }
-
-export default ThemeSelector
+export default ThemeSelector;
