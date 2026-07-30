@@ -8,11 +8,13 @@ import path from "path";
 import productRoutes from "./routes/productRoutes.js";
 import { sql } from "./config/db.js";
 import { aj } from "./lib/arcjet.js";
+import { fileURLToPath } from "url";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
 const __dirname = path.resolve();
 
 app.use(express.json());
@@ -85,7 +87,7 @@ async function initDB() {
 }
 
 initDB().then(() => {
-  app.listen(PORT, () => {
-    console.log("Server is running on port " + PORT);
-  });
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
 });
